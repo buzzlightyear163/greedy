@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en" data-theme="graphite">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GREEDY — greedy when they're fearful.</title>
+<meta name="description" content="A USDC treasury that buys SOL in rounds only when the Crypto Fear & Greed Index is under 20, and sells over 75. Every profit buys back $GREEDY.">
+<meta name="theme-color" content="#131210">
+<meta property="og:title" content="GREEDY — greedy when they're fearful."><meta property="og:description" content="Buys SOL in extreme fear. Sells in greed. Every profit buys back $GREEDY.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://buythefear.fun/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://buythefear.fun/og.png">
+<link rel="icon" href="/fav.png"><link rel="apple-touch-icon" href="/fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* ---- GREEDY additions on top of termkit ---- */
+.top .lamp{margin-left:auto;margin-right:-8px}
+.nav{margin:0 0 0 34px}
+.hero{padding:70px 0 64px}
+.hero .wrap{grid-template-columns:.92fr 1.08fr;gap:34px}
+.hero h1{margin:20px 0 18px}
+.hero-vis{height:560px}
+.hero-vis .term{width:min(352px,86%);bottom:-8px}
+.term .body .row{display:flex;gap:12px;white-space:nowrap}
+.term .body .row .l{color:var(--muted);width:6.2em;flex:none}
+.reads{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:28px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.reads>div{padding:14px 28px 15px 0}
+.reads>div+div{padding-left:24px;border-left:1px solid var(--hair)}
+.reads .k,.k{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.reads .v{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:9px}
+.reads .v small{font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:6px}
+.ctas{margin-top:26px}
+.pv{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);border:1px solid var(--hair);padding:0 .45em;margin-left:8px;vertical-align:1px}
+.pin3{height:250vh}
+.rulenote{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px;font-size:12.5px;color:var(--muted)}
+.rulenote b{color:var(--ink);font-weight:500}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;margin-top:34px;font-size:12.5px}
+.ctl .grp{display:flex;align-items:center;gap:6px}
+.ctl .grp>span{color:var(--muted);margin-right:6px}
+.ctl .chip{border:1px solid var(--hair)}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);background:var(--paper);height:40px;box-shadow:3px 3px 0 var(--shadow)}
+.inp span{color:var(--muted);padding:0 0 0 12px;font-size:12.5px}
+.inp input{background:none;border:0;outline:none;color:var(--ink);font:13.5px var(--mono);padding:0 12px;height:100%;min-width:0;width:120px;color-scheme:dark}
+/* chart */
+.chartbox{margin-top:26px;padding:0;overflow:hidden}
+.chartbox .hd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 16px;border-bottom:1.5px solid var(--line);font-size:12px;color:var(--muted)}
+.chartbox .hd b{color:var(--ink);font-weight:500}
+.chartbox canvas{display:block;width:100%;cursor:crosshair}
+.legend{display:flex;gap:18px;flex-wrap:wrap;padding:10px 16px 12px;border-top:1px dashed var(--hair);font-size:11.5px;color:var(--muted)}
+.legend i{display:inline-block;width:8px;height:8px;margin-right:7px;vertical-align:0}
+.res{margin-top:24px}
+.res .stat .v{font-size:27px}
+.res .stat .s{font-size:12px;color:var(--muted);margin-top:6px}
+.fine2{font-size:11.5px;color:var(--faint);margin-top:16px;max-width:80ch}
+/* timing */
+.timing{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;margin-top:34px;align-items:start}
+.verdict .big{font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:10px 0 12px}
+.verdict p{color:var(--muted);font-size:14px}
+.verdict .rows{margin-top:16px;font-size:13px}
+.verdict .rows span.mut{width:9.5em;flex:none}
+.try{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;font-size:12px;color:var(--muted);align-items:center}
+.try .chip{border:1px solid var(--hair);color:var(--ink)}
+#cardCv{width:100%;height:auto;display:block;border:1.5px solid var(--line);box-shadow:6px 6px 0 var(--shadow);image-rendering:auto}
+.cardbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+/* treasury */
+.wallet{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px}
+.wallet code{font-family:var(--mono);color:var(--ink);word-break:break-all}
+.bstats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-top:22px}
+.bstats>div{padding:18px 18px 20px 0}.bstats>div+div{padding-left:18px;border-left:1px solid var(--hair)}
+.bstats .v{font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.03em;margin-top:8px;line-height:1}
+.log div{grid-template-columns:118px 92px 1fr auto}
+/* scale cells */
+.cells.c20{grid-template-columns:repeat(20,1fr);gap:3px}
+.cells.c20 i{border-style:solid;border-color:var(--hair)}
+.cells.c20 i.b{border-color:var(--ink)} .cells.c20 i.s{border-color:var(--red)}
+.scaleleg{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:12px}
+footer .big b{font-weight:700}
+@media (max-width:860px){
+  .top .lamp{display:none}
+  .hero{padding-top:28px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
+  .hero-vis{height:470px;order:-1}
+  .hero-vis .term{bottom:0;right:0}
+  .hero h1{font-size:40px}
+  .zx{display:none}
+  .reads .v{font-size:27px}
+  .reads>div{padding-right:16px}.reads>div+div{padding-left:14px}
+  .timing{grid-template-columns:1fr}
+  .bstats{grid-template-columns:1fr 1fr}.bstats>div:nth-child(3){padding-left:0;border-left:0}.bstats>div:nth-child(n+3){border-top:1px solid var(--hair)}
+  .log{font-size:11.5px}
+  .log div{grid-template-columns:90px 72px 1fr}
+  .log div>:nth-child(4){display:none}
+  .pin3{height:auto}
+  .term .body .row .pv{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="bgtape"></canvas>
+
+<header class="top" id="top"><div class="wrap">
+  <a class="brand" href="#hero"><canvas id="logo"></canvas>greedy</a>
+  <nav class="nav"><a href="#rule">rule</a><a href="#backtest">backtest</a><a href="#timing">timing</a><a href="#treasury">treasury</a><a href="#token">token</a><a href="#faq">faq</a></nav>
+  <span class="lamp" id="lamp">connecting</span>
+  <a class="btn" id="buyTop" href="#token">buy</a>
+</div></header>
+
+<section class="hero" id="hero">
+  <canvas class="hero-bg" id="heroBg" style="position:absolute;inset:0;width:100%;height:100%;z-index:0"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="prompt"><span>anon@greedy ~ %</span> <span class="cmd" id="typed"></span><span class="cur"></span></div>
+      <h1>greedy when they're <b>fearful.</b></h1>
+      <p class="lede">Creator fees fill a USDC treasury. Under 20 on the Fear &amp; Greed Index it buys SOL in rounds. Over 75 it sells. Every profit buys back $GREEDY.</p>
+      <div class="reads">
+        <div><div class="k">fear &amp; greed</div><div class="v" id="rV">—</div></div>
+        <div><div class="k">zone</div><div class="v" id="rZ">—</div></div>
+        <div><div class="k">days under 20</div><div class="v" id="rS">—</div></div>
+      </div>
+      <div class="ctas"><a class="btn pri" href="#backtest">run the backtest →</a><a class="btn" href="#treasury">watch the treasury</a></div>
+      <div class="ca"><span>ca</span><code id="ca">posted here and on X at launch</code><button class="chip" id="copy" hidden>copy</button></div>
+    </div>
+    <div class="hero-vis" id="heroVis">
+      <div class="term"><div class="bar"><i></i><i></i><i></i><span>greedy --now</span></div>
+        <div class="body" id="mini">
+          <div class="row"><span class="mut">anon@greedy ~ %</span><span>greedy now</span></div>
+          <div class="row"><span class="l">fng</span><span id="mV">—</span></div>
+          <div class="row"><span class="l">zone</span><span id="mZ">—</span></div>
+          <div class="row"><span class="l">sol</span><span id="mS">—</span></div>
+          <div class="row"><span class="l">next read</span><span id="mN">—</span></div>
+          <div class="row"><span class="l">round</span><span id="mR">—</span><span class="pv">preview</span></div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="run" id="strip"></div></div>
+
+<!-- 01 rule -->
+<section class="s pin pin3" id="rule"><div class="stick"><div class="wrap">
+  <div class="eyebrow"><b>01</b> · the rule <i></i></div>
+  <h2><span class="pr">%</span>greedy rule --show</h2>
+  <p class="lede">Three lines. They run every day at the 00:00 UTC reading, and nobody gets to skip one because the chart looks scary.</p>
+  <div class="steps">
+    <ol class="steplist" id="steplist">
+      <li><b>01</b>creator fees land in the treasury as usdc</li>
+      <li><b>02</b>under 20, it buys sol in rounds</li>
+      <li><b>03</b>over 75, it sells, and the profit buys back $greedy</li>
+    </ol>
+    <div class="term"><div class="bar"><i></i><i></i><i></i><span>greedy — zsh</span></div>
+      <div class="body" id="stepterm">
+        <div class="ln on"><span class="mut">anon@greedy ~ %</span> greedy rule --show</div>
+        <div class="ln"><span class="ok">✓</span> fees → usdc treasury · public wallet</div>
+        <div class="ln"><span class="ok">✓</span> fng &lt; <span class="rB">20</span> → buy sol · <span class="rBp">10</span>% of usdc per reading</div>
+        <div class="ln"><span class="ok">✓</span> fng &gt; <span class="rS">75</span> → sell sol · <span class="rSp">25</span>% per reading</div>
+        <div class="ln"><span class="ok">✓</span> profit → buyback <span class="acc">$greedy</span> · principal → usdc</div>
+      </div></div>
+  </div>
+  <div class="rulenote"><span>step <b id="stepn">0</b> / 3</span><span>between 20 and 75: <b>it waits</b></span><span>no leverage · no other coins · no exceptions</span></div>
+</div></div></section>
+
+<!-- 02 backtest -->
+<section class="s" id="backtest"><div class="wrap">
+  <div class="eyebrow"><b>02</b> · backtest <i></i></div>
+  <h2><span class="pr">%</span>greedy backtest</h2>
+  <p class="lede">The same rule, run on every daily Fear &amp; Greed reading and SOL close since SOL started trading. Real data, simulated trades. <span class="lamp" id="btLamp">loading</span></p>
+  <div class="ctl">
+    <div class="grp"><span>since</span><span id="cSince"></span></div>
+    <div class="grp"><span>buy under</span><span id="cB"></span></div>
+    <div class="grp"><span>sell over</span><span id="cS"></span></div>
+    <label class="inp"><span>start $</span><input id="cAmt" type="number" min="100" step="100" value="10000" inputmode="numeric"></label>
+  </div>
+  <div class="card chartbox">
+    <div class="hd"><span id="hov">hover the chart · <b>each dot is one day</b></span><span id="btRange">—</span></div>
+    <canvas id="btCv"></canvas>
+    <div class="legend"><span><i style="background:var(--muted)"></i>sol price (log)</span><span><i style="background:var(--ink)"></i>buy round</span><span><i style="background:var(--red)"></i>sell round</span><span><i style="background:var(--faint)"></i>fear &amp; greed, 0–100</span></div>
+  </div>
+  <div class="grid g4 res" id="btRes">
+    <div class="card stat"><div class="k">greedy</div><div class="v" id="oG">—</div><div class="s" id="oGs">treasury + buyback</div></div>
+    <div class="card stat"><div class="k">hold sol</div><div class="v" id="oH">—</div><div class="s" id="oHs">all-in on day one</div></div>
+    <div class="card stat"><div class="k">sent to buyback</div><div class="v" id="oBB">—</div><div class="s" id="oBBs">realized profit</div></div>
+    <div class="card stat"><div class="k">rounds</div><div class="v" id="oR">—</div><div class="s" id="oRs">buys · sells</div></div>
+  </div>
+  <p class="fine2" id="btNote">Simulation on historical data with a 0.3% cost per trade. It shows what the rule would have done, not what it will do. Past readings don't promise future ones.</p>
+</div></section>
+
+<!-- 03 timing -->
+<section class="s" id="timing"><div class="wrap">
+  <div class="eyebrow"><b>03</b> · check your timing <i></i></div>
+  <h2><span class="pr">%</span>greedy timing</h2>
+  <p class="lede">Pick the day you bought. See what the index said, what GREEDY would have done, and get a card to post.</p>
+  <div class="timing">
+    <div class="card verdict">
+      <div class="ctl" style="margin-top:0">
+        <label class="inp"><span>i bought on</span><input id="tDate" type="date" style="width:160px"></label>
+        <button class="btn pri" id="tGo">check →</button>
+      </div>
+      <div class="try" id="tTry"><span>or try:</span></div>
+      <div style="margin-top:22px" id="tOut">
+        <div class="k" id="tK">—</div>
+        <div class="big" id="tBig">—</div>
+        <p id="tSub">—</p>
+        <div class="rows" id="tRows"></div>
+      </div>
+    </div>
+    <div>
+      <canvas id="cardCv" width="1200" height="630"></canvas>
+      <div class="cardbtns"><button class="btn pri" id="dl">download card</button><a class="btn" id="post" target="_blank" rel="noopener">post on X</a></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 04 treasury -->
+<section class="s" id="treasury"><div class="wrap">
+  <div class="eyebrow"><b>04</b> · treasury <i></i></div>
+  <h2><span class="pr">%</span>tail -f treasury.log</h2>
+  <p class="lede">One public wallet. Every round lands here and links to Solscan. Until execution is wired in, rounds show as queued. <span class="lamp" id="tLamp">preview</span></p>
+  <div class="card" style="margin-top:34px">
+    <div class="wallet"><span class="mut">treasury wallet</span><code id="wAddr">posted here at launch</code><a class="btn" id="wLink" target="_blank" rel="noopener" hidden>solscan ↗</a></div>
+    <div class="bstats">
+      <div><div class="k">usdc</div><div class="v" id="wU">—</div></div>
+      <div><div class="k">sol</div><div class="v" id="wS">—</div></div>
+      <div><div class="k">treasury value</div><div class="v" id="wV">—</div></div>
+      <div><div class="k">sent to buyback</div><div class="v" id="wB">—</div></div>
+    </div>
+    <div class="log" id="log" style="margin-top:14px"></div>
+  </div>
+</div></section>
+
+<!-- 05 fees -->
+<section class="s" id="fees"><div class="wrap">
+  <div class="eyebrow"><b>05</b> · where the fees go <i></i></div>
+  <h2><span class="pr">%</span>greedy fees --split</h2>
+  <p class="lede">Creator fees fill the treasury. Every 1 SOL of fees splits the same way, and every profitable sell goes back into $GREEDY.</p>
+  <div class="split"><div style="flex:85;--c:var(--ink)"></div><div style="flex:15;--c:var(--faint)"></div></div>
+  <div class="rows"><div><b>0.85</b>treasury · swapped to usdc, waits for fear</div><div><b class="mut">0.15</b><span class="mut">dev + infra: data, rpc, keeping the meter up</span></div><div><b class="red">100%</b>of realized profit buys back $greedy</div></div>
+  <div class="grid g3" style="margin-top:40px">
+    <div class="card lift stat"><div class="k">rule changes</div><div class="v">0</div></div>
+    <div class="card lift stat"><div class="k">api keys needed</div><div class="v">0</div></div>
+    <div class="card lift stat"><div class="k">wallet</div><div class="v">public</div></div>
+  </div>
+</div></section>
+
+<!-- 06 token -->
+<section class="s" id="token"><div class="wrap">
+  <div class="eyebrow"><b>06</b> · token <i></i></div>
+  <h2><span class="pr">%</span>greedy token</h2>
+  <div class="grid g2" style="margin-top:34px;align-items:start">
+    <div class="card"><div class="rows">
+      <div><span class="mut" style="width:9em">ticker</span>$GREEDY</div><div><span class="mut" style="width:9em">chain</span>solana · pump.fun</div>
+      <div><span class="mut" style="width:9em">supply</span>1,000,000,000</div><div><span class="mut" style="width:9em">ca</span><span id="caTok">posted at launch</span></div></div>
+      <div class="ctas"><a class="btn pri" id="buy" href="#">buy on pump.fun</a><a class="btn" id="xlink" href="#" target="_blank" rel="noopener">follow on X</a></div></div>
+    <div class="card"><div class="mut" style="font-size:12px;margin-bottom:12px"># where the index has spent its days · 1 square = 1 point</div><div class="cells c20" id="cells"></div>
+      <div class="scaleleg"><span id="slB">under 20: —</span><span id="slW">20–75: —</span><span id="slS" class="red">over 75: —</span></div></div>
+  </div>
+</div></section>
+
+<!-- 07 faq -->
+<section class="s" id="faq"><div class="wrap">
+  <div class="eyebrow"><b>07</b> · faq <i></i></div>
+  <h2><span class="pr">%</span>man greedy</h2>
+  <div class="man" style="margin-top:28px">
+    <details open><summary>is this financial advice?</summary><p>No. GREEDY runs one public rule on one public index. It shows what the rule does. It never tells you what to buy.</p></details>
+    <details><summary>what's live and what's preview?</summary><p>Live: the Fear &amp; Greed reading, the 30-day history, the SOL price, the backtest and the timing check, all from free public data. Preview: the automatic rounds. Until execution is wired in, rounds show as queued and are run by hand from the public treasury wallet, posted on X.</p></details>
+    <details><summary>why rounds and not all at once?</summary><p>Fear can last for weeks. Each reading under 20 spends 10% of the USDC that's left, so the treasury keeps buying lower for as long as the panic lasts and never goes all-in on one day.</p></details>
+    <details><summary>what can't it do?</summary><p>It can't call bottoms. Under 20 can go lower, and over 75 can run higher. The rule trades discipline for perfect timing, on purpose.</p></details>
+    <details><summary>where does the index come from?</summary><p>The Crypto Fear &amp; Greed Index by alternative.me, updated once a day at 00:00 UTC. It mixes volatility, momentum, social media, dominance and trends into one number from 0 to 100.</p></details>
+    <details><summary>will greedy DM me?</summary><p>Never. Anyone who does is not us. No one from GREEDY will ever ask for a seed phrase or a private key.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="big">greedy when they're <b>fearful.</b><span class="cur"></span></div>
+  <div class="ctas"><a class="btn pri" href="#timing">check your timing</a></div>
+  <div class="fine"><span>$GREEDY · solana</span><span>data: alternative.me · jupiter · binance</span><span>not financial advice</span><span id="cafoot"></span></div>
+</div></footer>
+
+<script src="termkit.js"></script>
+<script>
+/* ============ CONFIG — fill in at launch ============ */
+const CONFIG = {
+  ca: "",                         // $GREEDY mint. Empty = "posted here and on X at launch"
+  x: "https://x.com/GreedyTreasury",
+  site: "https://buythefear.fun",
+  dexscreener: "",
+  treasuryWallet: "",             // public treasury wallet (USDC + SOL). Empty = "posted here at launch"
+  buybackTotal: 0,                // USD sent to buyback so far (update by hand after each profitable sell)
+  ticker: "$GREEDY", object: "dial", theme: document.documentElement.dataset.theme,
+  rule: { buyBelow: 20, sellAbove: 75, buyPct: 10, sellPct: 25 },  // buy 10% of USDC per reading under 20, sell 25% of SOL per reading over 75
+  rpc: "https://solana-rpc.publicnode.com",
+};
+/* last known readings from alternative.me, used only if the live API can't be reached (labeled "snapshot") */
+const SNAPSHOT = { asOf: "2026-12-02", sol: 73.31,
+  fng: [12,12,19,11,10,12,11,13,11,11,11,12,12,10,11,12,10,10,13,20,28,29,32,29,28,25,28,50,34,26,37] }; // newest first
+
+const T = TK.THEMES[CONFIG.theme];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const R = CONFIG.rule;
+const zoneOf = (v, b = R.buyBelow, s = R.sellAbove) => v < b ? "buy" : v > s ? "sell" : "wait";
+const classOf = v => v < 25 ? "extreme fear" : v < 46 ? "fear" : v < 55 ? "neutral" : v < 76 ? "greed" : "extreme greed";
+const zcls = z => z === "buy" ? "acc" : z === "sell" ? "red" : "mut";
+const dialFor = v => TK.OBJECTS[CONFIG.object]({ ticker: CONFIG.ticker, value: v, ...R });
+const usd = (n, d = 0) => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = n => (n >= 0 ? "+" : "") + n.toLocaleString("en-US", { maximumFractionDigits: n > 999 ? 0 : 1 }) + "%";
+const DAY = 864e5, dayKey = ts => Math.floor(ts / DAY);
+const iso = ts => new Date(ts).toISOString().slice(0, 10);
+const fmtDay = ts => new Date(ts).toLocaleDateString("en-US", { month: "short", day: "2-digit", timeZone: "UTC" }).toLowerCase();
+const fmtLong = ts => new Date(ts).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).toLowerCase();
+$$(".rB").forEach(e => e.textContent = R.buyBelow); $$(".rS").forEach(e => e.textContent = R.sellAbove);
+$$(".rBp").forEach(e => e.textContent = R.buyPct); $$(".rSp").forEach(e => e.textContent = R.sellPct);
+
+// CA + buy links
+const buyUrl = ca => ca.endsWith("pump") ? "https://pump.fun/coin/" + ca : "https://raydium.io/launchpad/token/?mint=" + ca;
+if (CONFIG.ca) { $("#ca").textContent = CONFIG.ca; $("#caTok").textContent = CONFIG.ca.slice(0, 6) + "…" + CONFIG.ca.slice(-6); $("#copy").hidden = false; $("#cafoot").textContent = "ca " + CONFIG.ca;
+  $("#copy").onclick = () => navigator.clipboard.writeText(CONFIG.ca).then(() => $("#copy").textContent = "copied").catch(() => {});
+  ["#buy", "#buyTop"].forEach(s => $(s).href = buyUrl(CONFIG.ca)); $("#buy").target = "_blank"; }
+else { $("#buy").removeAttribute("href"); $("#buy").textContent = "live at launch"; $("#buy").style.opacity = .6; }
+$("#xlink").href = CONFIG.x;
+
+// logo: the same pixel object, no shadow
+function drawLogo(v) { const g = dialFor(v), c = $("#logo"), k = 2;
+  c.width = g.w * k; c.height = g.h * k; TK.draw(c.getContext("2d"), g, { theme: T, cell: k, x: 0, y: 0, shadow: false });
+  c.style.width = Math.round(26 * g.w / g.h) + "px"; }
+
+// hero: the meter, needle at the live reading, long shadow
+let shown = 0;
+function drawHero(v = shown) {
+  const hero = $("#hero"), c = $("#heroBg"), d = devicePixelRatio || 1, r = hero.getBoundingClientRect(), a = $("#heroVis").getBoundingClientRect();
+  c.width = r.width * d; c.height = r.height * d; const x = c.getContext("2d"); x.scale(d, d); x.imageSmoothingEnabled = false;
+  const g = dialFor(v), mob = innerWidth <= 860;
+  const cell = Math.max(3, Math.floor(Math.min(a.width * .97 / g.w, a.height * (mob ? .5 : .64) / g.h)));
+  const ox = a.left - r.left + (a.width - g.w * cell) * .15, oy = a.top - r.top + (mob ? 6 : 0);
+  TK.draw(x, g, { theme: T, cell, x: ox, y: oy, shadowLen: 1600 });
+}
+function sweep(to) {
+  if (reduce) { shown = to; drawHero(); drawLogo(to); return; }
+  const t = setInterval(() => { shown = Math.min(to, shown + 1); drawHero(); if (shown >= to) { clearInterval(t); drawLogo(to); } }, 45);
+}
+drawLogo(0); drawHero(0); addEventListener("resize", () => drawHero()); document.fonts.ready.then(() => drawHero());
+
+function drawBg() { const c = $("#bgtape"), d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = 140 * d;
+  const x = c.getContext("2d"); x.scale(d, d); x.fillStyle = T.muted; let y = 70, s = 7;
+  for (let i = 0; i < innerWidth; i += 4) { s = s * 16807 % 2147483647; y += (s / 2147483647 - .5) * 6 + (70 - y) * .02; x.globalAlpha = .3; x.fillRect(i, y, 2, 2); } }
+drawBg(); addEventListener("resize", drawBg);
+
+{ const cmd = "greedy watch --fng", el = $("#typed"); if (reduce) el.textContent = cmd;
+  else { let i = 0; const t = setInterval(() => { el.textContent = cmd.slice(0, ++i); if (i >= cmd.length) clearInterval(t); }, 70); } }
+
+// ---------- data ----------
+async function getJSON(url, ms = 8000) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); } }
+async function loadNow() {
+  for (const u of ["https://api.alternative.me/fng/?limit=60", "/api/fng?limit=60"]) {
+    try { const j = await getJSON(u); if (j.data && j.data.length) return { rows: j.data.map(d => ({ v: +d.value, ts: +d.timestamp * 1000 })), next: +j.data[0].time_until_update || 0, live: true }; } catch (e) {}
+  }
+  const day = Date.parse(SNAPSHOT.asOf + "T00:00:00Z");
+  return { rows: SNAPSHOT.fng.map((v, i) => ({ v, ts: day - i * DAY })), next: 0, live: false };
+}
+async function loadSol() {
+  try { const j = await getJSON("https://lite-api.jup.ag/price/v3?ids=So11111111111111111111111111111111111111112");
+    const d = j["So11111111111111111111111111111111111111112"]; if (!d) throw 0; return { px: d.usdPrice, ch: d.priceChange24h, live: true }; }
+  catch (e) { try { const j = await getJSON("/api/sol"); return { px: j.px, ch: j.ch, live: true }; } catch (e2) { return { px: SNAPSHOT.sol, ch: null, live: false }; } }
+}
+// full history: [[dayTs, fng]] since 2018 and [[dayTs, solClose]] since 2020
+async function loadHistory() {
+  try { const j = await getJSON("/api/history", 20000); if (j.fng && j.sol && j.sol.length > 300) return { ...j, live: true }; } catch (e) {}
+  try { // straight from the sources
+    const f = await getJSON("https://api.alternative.me/fng/?limit=0", 15000);
+    const fng = f.data.map(d => [+d.timestamp * 1000, +d.value]).reverse();
+    let sol = [], start = Date.UTC(2020, 7, 11);
+    for (let i = 0; i < 6; i++) { const k = await getJSON(`https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=1000&startTime=${start}`, 15000);
+      sol = sol.concat(k.map(r => [r[0], +r[4]])); if (k.length < 1000) break; start = k[k.length - 1][0] + DAY; }
+    if (sol.length > 300) return { fng, sol, live: true };
+  } catch (e) {}
+  try { const j = await getJSON("/history.json", 15000); return { ...j, live: false }; } catch (e) {}
+  return null;
+}
+
+let NOW = null, SOLNOW = null, HIST = null;
+let nextAt = 0;
+function clock() { if (!nextAt) return; const s = Math.max(0, Math.round((nextAt - Date.now()) / 1000));
+  $("#mN").textContent = `in ${Math.floor(s / 3600)}h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}m · 00:00 utc`; }
+
+async function boot() {
+  const [f, s] = await Promise.all([loadNow(), loadSol()]); NOW = f; SOLNOW = s;
+  const v = f.rows[0].v, z = zoneOf(v);
+  let streak = 0; for (const r of f.rows) { if (r.v < R.buyBelow) streak++; else break; }
+  $("#rV").textContent = v; $("#rV").className = "v " + zcls(z);
+  $("#rZ").textContent = z; $("#rZ").className = "v " + zcls(z);
+  $("#rS").innerHTML = streak + "<small>in a row</small>";
+  if (!streak) { $("#rS").parentElement.querySelector(".k").textContent = "days under " + R.buyBelow; $("#rS").innerHTML = "0<small>today</small>"; }
+  $("#mV").innerHTML = `<span class="${zcls(z)}">${v}</span> · ${classOf(v)}`;
+  $("#mZ").innerHTML = `<span class="${zcls(z)}">${z}</span> <span class="mut zx">(&lt; ${R.buyBelow} buy · &gt; ${R.sellAbove} sell)</span>`;
+  $("#mS").innerHTML = "$" + s.px.toFixed(2) + (s.ch != null ? ` <span class="${s.ch >= 0 ? "" : "red"}">${s.ch >= 0 ? "+" : ""}${s.ch.toFixed(1)}%</span>` : ` <span class="mut">snapshot</span>`);
+  $("#mR").innerHTML = z === "buy" ? `<span class="acc">buy round</span> queued` : z === "sell" ? `<span class="red">sell round</span> queued` : "none · waiting";
+  nextAt = f.next ? Date.now() + f.next * 1000 : (() => { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1); })();
+  clock(); setInterval(clock, 15000);
+  const lamp = $("#lamp"); lamp.className = "lamp" + (f.live ? " live" : ""); lamp.textContent = f.live ? "live · alternative.me" : "snapshot · " + SNAPSHOT.asOf;
+  const items = f.rows.slice(0, 30).map(r => { const zz = zoneOf(r.v);
+    return `<span><span class="mut">${fmtDay(r.ts)}</span> <span class="${zz === "sell" ? "red" : ""}">${r.v}</span> <span class="mut">${classOf(r.v)}</span>${zz !== "wait" ? ` <span class="${zz === "sell" ? "red" : ""}">· ${zz}</span>` : ""}</span>`; }).join("");
+  $("#strip").innerHTML = items + items;
+  setTimeout(() => sweep(v), 250);
+  treasury(); timingDefault();
+}
+boot();
+loadHistory().then(h => { HIST = h; if (!h) { $("#btLamp").textContent = "data unavailable · retry later"; return; }
+  HIST.fngMap = new Map(h.fng.map(([t, v]) => [dayKey(t), v])); HIST.solMap = new Map(h.sol.map(([t, p]) => [dayKey(t), p]));
+  $("#btLamp").className = "lamp" + (h.live ? " live" : ""); $("#btLamp").textContent = h.live ? "live data" : "snapshot data";
+  backtest(); scaleCells(); timingDefault(true); });
+
+// ---------- 01 pinned rule ----------
+function steps() { const s = $("#rule"), r = s.getBoundingClientRect(), span = r.height - innerHeight;
+  const p = innerWidth <= 860 ? 1 : span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1, n = Math.min(3, Math.floor(p * 3.999));
+  $$("#steplist li").forEach((li, i) => li.classList.toggle("on", i < n));
+  $$("#stepterm .ln").forEach((li, i) => li.classList.toggle("on", i === 0 || i <= (n === 3 ? 4 : n)));
+  $("#stepn").textContent = n; }
+addEventListener("scroll", steps, { passive: true }); steps();
+
+// ---------- 02 backtest ----------
+const BT = { since: "2020", b: R.buyBelow, s: R.sellAbove, amt: 10000, fee: .003 };
+function chips(sel, opts, key, fmt = x => x) {
+  $(sel).innerHTML = opts.map(o => `<button class="chip${o == BT[key] ? " on" : ""}" data-v="${o}">${fmt(o)}</button>`).join("");
+  $(sel).onclick = e => { const b = e.target.closest("button"); if (!b) return; BT[key] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v;
+    $$(sel + " .chip").forEach(c => c.classList.toggle("on", c === b)); backtest(); };
+}
+chips("#cSince", ["2020", "2022", "2024", "1y"], "since", x => x === "2020" ? "all" : x);
+chips("#cB", [10, 15, 20, 25], "b"); chips("#cS", [70, 75, 80, 90], "s");
+$("#cAmt").onchange = () => { BT.amt = Math.max(100, +$("#cAmt").value || 10000); backtest(); };
+
+let SIM = null;
+function simulate() {
+  const start = BT.since === "1y" ? Date.now() - 365 * DAY : Date.UTC(+BT.since, 0, 1);
+  const days = []; for (const [t, p] of HIST.sol) { if (t < start) continue; const v = HIST.fngMap.get(dayKey(t)); if (v == null) continue; days.push({ t, p, v }); }
+  if (days.length < 30) return null;
+  let usdc = BT.amt, sol = 0, cost = 0, bb = 0, buys = 0, sells = 0;
+  const hodl = BT.amt * (1 - BT.fee) / days[0].p;
+  for (const d of days) {
+    d.a = null;
+    if (d.v < BT.b && usdc > 1) { const spend = usdc * R.buyPct / 100; sol += spend * (1 - BT.fee) / d.p; usdc -= spend; cost += spend; buys++; d.a = "buy"; }
+    else if (d.v > BT.s && sol > 1e-9) { const q = sol * R.sellPct / 100, avg = cost / sol, proceeds = q * d.p * (1 - BT.fee), basis = q * avg;
+      const profit = proceeds - basis; cost -= basis; sol -= q; if (profit > 0) { bb += profit; usdc += basis; } else usdc += proceeds; sells++; d.a = "sell"; }
+    d.eq = usdc + sol * d.p + bb; d.hodl = hodl * d.p;
+  }
+  const L = days[days.length - 1];
+  return { days, usdc, sol, bb, buys, sells, eq: L.eq, hodlEq: L.hodl, last: L };
+}
+function backtest() {
+  if (!HIST) return; SIM = simulate(); if (!SIM) return;
+  const S = SIM, a = BT.amt;
+  $("#oG").textContent = usd(S.eq); $("#oG").className = "v"; $("#oGs").innerHTML = `<span>${pct((S.eq / a - 1) * 100)}</span> · treasury + buyback`;
+  $("#oH").textContent = usd(S.hodlEq); $("#oHs").innerHTML = `<span>${pct((S.hodlEq / a - 1) * 100)}</span> · all-in on day one`;
+  $("#oBB").textContent = usd(S.bb); $("#oBBs").textContent = "realized profit → $greedy";
+  $("#oR").innerHTML = `${S.buys}<span class="mut" style="font-size:.6em"> · </span><span class="red">${S.sells}</span>`;
+  $("#oRs").textContent = `buys under ${BT.b} · sells over ${BT.s}`;
+  $("#btRange").innerHTML = `<b>${fmtLong(S.days[0].t)}</b> → <b>${fmtLong(S.last.t)}</b> · ${S.days.length.toLocaleString()} days`;
+  drawChart();
+}
+function drawChart(hi = -1) {
+  const S = SIM; if (!S) return;
+  const c = $("#btCv"), d = devicePixelRatio || 1, W = c.parentElement.clientWidth, H = W < 600 ? 300 : 380;
+  if (c.width !== Math.round(W * d) || c.height !== H * d) { c.width = Math.round(W * d); c.height = H * d; c.style.height = H + "px"; }
+  const x = c.getContext("2d"); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H);
+  const pad = { l: 16, r: 54, t: 18 }, fH = W < 600 ? 60 : 78, gap = 26, pH = H - pad.t - fH - gap - 18;
+  const N = S.days.length, X = i => pad.l + (i / (N - 1)) * (W - pad.l - pad.r);
+  const lo = Math.log(Math.min(...S.days.map(q => q.p)) * .9), hiP = Math.log(Math.max(...S.days.map(q => q.p)) * 1.1);
+  const Y = p => pad.t + pH - (Math.log(p) - lo) / (hiP - lo) * pH;
+  x.font = "11px JetBrains Mono, monospace";
+  // price grid labels
+  x.fillStyle = T.muted; x.textAlign = "left";
+  [1, 2, 5, 10, 20, 50, 100, 200, 500].forEach(p => { const l = Math.log(p); if (l < lo || l > hiP) return; const y = Y(p);
+    x.globalAlpha = .25; for (let i = pad.l; i < W - pad.r; i += 6) x.fillRect(i, Math.round(y), 2, 1); x.globalAlpha = 1; x.fillText("$" + p, W - pad.r + 8, y + 4); });
+  // year ticks
+  let yr = null; S.days.forEach((q, i) => { const y = new Date(q.t).getUTCFullYear(); if (y !== yr) { yr = y; const xx = Math.round(X(i));
+    x.fillStyle = T.line; x.fillRect(xx, pad.t, 1, H - pad.t - 18); x.fillStyle = T.muted; x.fillText(String(y), xx + 4, H - 4); } });
+  // price as pixel dots
+  const px = 2; x.fillStyle = T.muted;
+  const step = Math.max(1, Math.floor(N / ((W - pad.l - pad.r) / 2.2)));
+  for (let i = 0; i < N; i += step) x.fillRect(Math.round(X(i)), Math.round(Y(S.days[i].p)), px, px);
+  // rounds
+  S.days.forEach((q, i) => { if (!q.a) return; x.fillStyle = q.a === "buy" ? T.ink : T.red; x.fillRect(Math.round(X(i)) - 2, Math.round(Y(q.p)) - 2, 4, 4); });
+  // fear & greed bars
+  const fy = H - 18 - fH;
+  x.fillStyle = T.muted; x.fillText("fear & greed", pad.l, fy - 7);
+  S.days.forEach((q, i) => { const z = zoneOf(q.v, BT.b, BT.s); x.fillStyle = z === "buy" ? T.ink : z === "sell" ? T.red : T.line;
+    const h = Math.max(1, q.v / 100 * fH); x.fillRect(Math.round(X(i)), Math.round(fy + fH - h), Math.max(1, Math.ceil((W - pad.l - pad.r) / N)), Math.round(h)); });
+  [BT.b, BT.s].forEach(t => { const y = Math.round(fy + fH - t / 100 * fH); x.fillStyle = t === BT.b ? T.ink : T.red; x.globalAlpha = .6;
+    for (let i = pad.l; i < W - pad.r; i += 5) x.fillRect(i, y, 2, 1); x.globalAlpha = 1; x.fillText(String(t), W - pad.r + 8, y + 4); });
+  if (hi >= 0) { const q = S.days[hi], xx = Math.round(X(hi)); x.fillStyle = T.ink; x.globalAlpha = .5; x.fillRect(xx, pad.t, 1, H - pad.t - 18); x.globalAlpha = 1;
+    x.fillRect(xx - 3, Math.round(Y(q.p)) - 3, 6, 6); }
+}
+$("#btCv").addEventListener("mousemove", e => { if (!SIM) return; const r = e.target.getBoundingClientRect(), W = r.width, N = SIM.days.length;
+  const i = Math.max(0, Math.min(N - 1, Math.round((e.clientX - r.left - 16) / (W - 70) * (N - 1)))), q = SIM.days[i];
+  $("#hov").innerHTML = `<b>${fmtLong(q.t)}</b> · sol $${q.p.toFixed(2)} · fng <b>${q.v}</b> · ${q.a ? `<span class="${q.a === "sell" ? "red" : ""}">${q.a} round</span>` : "waits"} · greedy ${usd(q.eq)}`;
+  drawChart(i); });
+$("#btCv").addEventListener("mouseleave", () => { $("#hov").innerHTML = "hover the chart · <b>each dot is one day</b>"; drawChart(); });
+addEventListener("resize", () => drawChart());
+
+// ---------- 03 timing + share card ----------
+const TRY = [["2021-11-06", "sol's 2021 top"], ["2022-11-09", "ftx week"], ["2023-10-23", "the 2023 turn"], ["2025-01-19", "jan 2025"]];
+$("#tTry").innerHTML = "<span>or try:</span>" + TRY.map(([d, l]) => `<button class="chip" data-d="${d}">${l}</button>`).join("");
+$("#tTry").onclick = e => { const b = e.target.closest("button"); if (!b) return; $("#tDate").value = b.dataset.d; timing(b.dataset.d); };
+$("#tGo").onclick = () => timing($("#tDate").value);
+$("#tDate").max = iso(Date.now()); $("#tDate").min = "2018-02-01";
+function timingDefault(force) { if (!NOW) return; if (!force && $("#tDate").value) return; if (force && $("#tDate").value && $("#tDate").value !== iso(NOW.rows[0].ts)) return timing($("#tDate").value);
+  $("#tDate").value = iso(NOW.rows[0].ts); timing($("#tDate").value); }
+function lookup(dateStr) {
+  const k = dayKey(Date.parse(dateStr + "T00:00:00Z"));
+  let v = null, p = HIST ? HIST.solMap.get(k) : null;
+  if (NOW) { const r = NOW.rows.find(r => dayKey(r.ts) === k); if (r) v = r.v; }   // recent days: the live feed wins
+  if (v == null && HIST) v = HIST.fngMap.get(k) ?? null;
+  if (k === dayKey(Date.now()) && SOLNOW) p = SOLNOW.px;
+  return { v, p, k };
+}
+let CARD = null;
+function timing(dateStr) {
+  if (!dateStr) return; const { v, p, k } = lookup(dateStr), today = k === dayKey(Date.now()) || (NOW && k === dayKey(NOW.rows[0].ts));
+  if (v == null) { $("#tK").textContent = fmtLong(Date.parse(dateStr)); $("#tBig").textContent = HIST ? "no reading that day." : "loading history…"; $("#tSub").textContent = "The index starts on feb 1, 2018."; $("#tRows").innerHTML = ""; return; }
+  const z = zoneOf(v), now = SOLNOW ? SOLNOW.px : null, ch = p && now ? (now / p - 1) * 100 : null;
+  const did = z === "buy" ? (today ? "greedy is buying." : "greedy bought with you.") : z === "sell" ? (today ? "greedy is selling." : "greedy was selling.") : (today ? "greedy is waiting." : "greedy was waiting.");
+  const big = today ? `today it's ${v}.` : `you bought at ${v}.`;
+  $("#tK").textContent = (today ? "today · " : "") + fmtLong(Date.parse(dateStr)) + " · fear & greed";
+  $("#tBig").innerHTML = big;
+  $("#tSub").innerHTML = `<span class="${zcls(z)}">${classOf(v)}</span> · ${did}`;
+  $("#tRows").innerHTML = (p ? `<div><span class="mut">sol that day</span>$${p.toFixed(2)}</div>` : "") + (ch != null && !today ? `<div><span class="mut">sol now</span>$${now.toFixed(2)} <span class="${ch < 0 ? "red" : ""}">&nbsp;${pct(ch)}</span></div>` : "") +
+    `<div><span class="mut">greedy's rule</span>buy &lt; ${R.buyBelow} · sell &gt; ${R.sellAbove}</div>`;
+  CARD = { v, z, dateStr, today, p, now, ch, big, did }; drawCard();
+}
+async function drawCard() {
+  if (!CARD) return; try { await document.fonts.load("500 40px 'JetBrains Mono'"); await document.fonts.load("700 40px 'JetBrains Mono'"); } catch (e) {}
+  const c = $("#cardCv"), x = c.getContext("2d"), W = 1200, H = 630, C = CARD; x.imageSmoothingEnabled = false;
+  x.fillStyle = T.bg; x.fillRect(0, 0, W, H);
+  x.fillStyle = T.ink; x.globalAlpha = .05; for (let i = 0; i < W; i += 6) for (let j = 0; j < H; j += 6) x.fillRect(i, j, 1, 1); x.globalAlpha = 1;
+  const g = dialFor(C.v), cell = 8; TK.draw(x, g, { theme: T, cell, x: 70, y: (H - g.h * cell) / 2 - 20, shadowLen: 900 });
+  const tx = 560, M = "JetBrains Mono, monospace";
+  x.textAlign = "left"; x.fillStyle = T.muted; x.font = `400 21px ${M}`;
+  const pr = `anon@greedy ~ % greedy timing --date ${C.dateStr}`; x.fillText(pr, tx, 130);
+  x.fillStyle = T.ink; x.fillRect(tx + x.measureText(pr).width + 6, 112, 11, 23);
+  x.fillStyle = T.ink; x.font = `600 64px ${M}`; x.fillText(C.big, tx, 225);
+  x.font = `500 30px ${M}`; x.fillStyle = C.z === "sell" ? T.red : T.ink; x.fillText(classOf(C.v), tx, 285);
+  x.fillStyle = T.muted; x.fillText(C.did, tx, 330);
+  x.font = `400 22px ${M}`; x.fillStyle = T.muted; let ry = 400;
+  if (C.p && !C.today) { x.fillText(`sol then  $${C.p.toFixed(2)}`, tx, ry); ry += 32; if (C.ch != null) { x.fillText(`sol now   $${C.now.toFixed(2)}`, tx, ry); x.fillStyle = C.ch < 0 ? T.red : T.ink; x.fillText(pct(C.ch), tx + 300, ry); ry += 32; } }
+  else if (C.p) { x.fillText(`sol now   $${C.p.toFixed(2)}`, tx, ry); ry += 32; }
+  x.fillStyle = T.muted; x.fillText(`rule      buy sol < ${R.buyBelow} · sell > ${R.sellAbove}`, tx, ry);
+  x.fillStyle = T.line; x.fillRect(tx, 492, W - tx - 70, 2);
+  x.fillStyle = T.ink; x.font = `600 24px ${M}`; x.fillText("$GREEDY", tx, 537);
+  x.textAlign = "right"; x.font = `400 22px ${M}`; x.fillText(CONFIG.site.replace(/^https?:\/\//, ""), W - 70, 537); x.textAlign = "left";
+  const txt = C.today ? `Fear & Greed is ${C.v} today (${classOf(C.v)}). ${C.did.replace("greedy", "GREEDY")}` : `Fear & Greed was ${C.v} the day I bought (${classOf(C.v)}). ${C.did.replace("greedy", "GREEDY")}`;
+  $("#post").href = "https://x.com/intent/tweet?text=" + encodeURIComponent(txt + "\n\n" + CONFIG.site.replace(/^https?:\/\//, "") + " $GREEDY");
+}
+$("#dl").onclick = () => { const a = document.createElement("a"); a.download = `greedy-${CARD ? CARD.dateStr : "card"}.png`; a.href = $("#cardCv").toDataURL("image/png"); a.click(); };
+
+// ---------- 04 treasury ----------
+async function rpc(method, params) { const r = await fetch(CONFIG.rpc, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+  const j = await r.json(); if (j.error) throw j.error; return j.result; }
+async function treasury() {
+  const log = $("#log"), line = (t, k, cls, what, link) => { const d = document.createElement("div");
+    d.innerHTML = `<span class="t">${t}</span><span class="${cls}">${k}</span><span>${what}</span>${link || "<span class='pv'>preview</span>"}`; log.append(d); };
+  $("#wB").textContent = usd(CONFIG.buybackTotal);
+  if (CONFIG.treasuryWallet) {
+    const w = CONFIG.treasuryWallet; $("#wAddr").textContent = w; $("#wLink").hidden = false; $("#wLink").href = "https://solscan.io/account/" + w;
+    try {
+      const [bal, tok, sigs] = await Promise.all([rpc("getBalance", [w]), rpc("getTokenAccountsByOwner", [w, { mint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" }, { encoding: "jsonParsed" }]), rpc("getSignaturesForAddress", [w, { limit: 12 }])]);
+      const sol = bal.value / 1e9, u = tok.value.reduce((s, a) => s + (a.account.data.parsed.info.tokenAmount.uiAmount || 0), 0), px = SOLNOW ? SOLNOW.px : 0;
+      $("#wU").textContent = usd(u, 2); $("#wS").textContent = sol.toLocaleString("en-US", { maximumFractionDigits: 3 }); $("#wV").textContent = usd(u + sol * px, 2);
+      $("#tLamp").className = "lamp live"; $("#tLamp").textContent = "live · solana rpc";
+      log.innerHTML = ""; if (!sigs.length) line("—", "wallet", "mut", "no transactions yet", "");
+      sigs.forEach(s => line(s.blockTime ? new Date(s.blockTime * 1000).toISOString().slice(5, 16).replace("T", " ") : "—", s.err ? "failed" : "tx", s.err ? "red" : "", s.signature.slice(0, 10) + "…" + s.signature.slice(-6), `<a href="https://solscan.io/tx/${s.signature}" target="_blank" rel="noopener">tx ↗</a>`));
+      return;
+    } catch (e) { $("#tLamp").textContent = "rpc busy · retry"; }
+  }
+  // before launch: the rounds the rule has queued from the real readings
+  if (!NOW) return; log.innerHTML = "";
+  NOW.rows.slice(0, 14).forEach(r => { const z = zoneOf(r.v);
+    line(fmtDay(r.ts) + " 00:00", z === "wait" ? "wait" : z + " round", zcls(z) === "mut" ? "mut" : zcls(z),
+      `fng ${r.v} · ${z === "buy" ? R.buyPct + "% of usdc → sol · queued" : z === "sell" ? R.sellPct + "% of sol → usdc · queued" : "no round"}`); });
+}
+
+// ---------- 06 scale cells: days the index spent at each value ----------
+function scaleCells() {
+  const cnt = new Array(101).fill(0); HIST.fng.forEach(([, v]) => cnt[Math.min(100, v)]++);
+  const max = Math.max(...cnt), n = HIST.fng.length;
+  $("#cells").innerHTML = Array.from({ length: 100 }, (_, i) => { const a = cnt[i] / max, z = zoneOf(i);
+    const col = z === "buy" ? T.ink : z === "sell" ? T.red : T.muted;
+    return `<i class="${z === "buy" ? "b" : z === "sell" ? "s" : ""}" title="${i}: ${cnt[i]} days" style="background:color-mix(in srgb,${col} ${Math.round(a * 100)}%,transparent)"></i>`; }).join("");
+  const b = HIST.fng.filter(([, v]) => v < R.buyBelow).length, s = HIST.fng.filter(([, v]) => v > R.sellAbove).length;
+  $("#slB").textContent = `under ${R.buyBelow}: ${(b / n * 100).toFixed(1)}% of days`; $("#slW").textContent = `${R.buyBelow}–${R.sellAbove}: ${((n - b - s) / n * 100).toFixed(1)}%`; $("#slS").textContent = `over ${R.sellAbove}: ${(s / n * 100).toFixed(1)}%`;
+}
+
+// top bar + active nav
+const secs = $$("section.s");
+addEventListener("scroll", () => { $("#top").classList.toggle("solid", scrollY > 10);
+  const cur = secs.filter(s => s.getBoundingClientRect().top < innerHeight * .4).pop();
+  $$(".nav a").forEach(a => a.classList.toggle("on", !!cur && a.getAttribute("href") === "#" + cur.id)); }, { passive: true });
+</script>
+</body></html>
