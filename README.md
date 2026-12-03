@@ -43,6 +43,11 @@ Bygg: `python3 build.py .` bakar in `site.css` och `termkit.js` i `index.html`.
 
 GitHub → Vercel, Framework **Other**, ingen build. Varje push deployar.
 
+## Live
+
+- Vercel: https://greedy-alpha.vercel.app (projekt `greedy`)
+- När buythefear.fun är kopplad: byt `og:image`/`twitter:image` i `index.src.html` till `https://buythefear.fun/og.png` och bygg om.
+
 ## Kolla efter deploy
 
 - Typsnittet (JetBrains Mono) laddar.
