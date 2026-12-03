@@ -1,11 +1,12 @@
-# GREEDY – X-kit
+# GREEDY – X-kit (uppdaterad 3 dec 2026)
 
 ## Namn, ticker, handle, domän
 - **Nuvarande:** GREEDY ($GREEDY) – Greedy when they're fearful.
 - Alternativ: PANIC ($PANIC) – Buys the panic. Sells the party. · DREAD ($DREAD) – Only buys in dread. · CONTRA ($CONTRA) – Always on the other side.
 - **Handle:** @GreedyTreasury (bäst) · @BuyTheFearSOL · @GreedyDesk · @UseGreedy
-- **Domän:** buythefear.fun (bäst, ledig 2 dec) · greedy.trade · greedytreasury.fun · greedywhenfearful.fun
+- **Domän:** buythefear.fun (bäst) · greedy.trade · greedytreasury.fun · greedywhenfearful.fun
 - **Visningsnamn:** GREEDY
+- Sajten just nu: greedy-alpha.vercel.app (byt länken i inläggen om domänen inte är kopplad vid launch)
 
 ## Kärnmening (postas inte)
 $GREEDY is a public treasury that only buys SOL when the Fear & Greed Index says everyone is terrified, and sells when they're euphoric.
@@ -26,7 +27,7 @@ A treasury that buys SOL in extreme fear and sells in greed.
 - Plats: `the other side of the trade`
 
 ## Launch-inlägget (~1 330 tecken · vecket efter länken)
-Bifoga: grafik/launch.png
+Bifoga: `grafik/launch-video.mp4` (21 s). Reserv: `grafik/launch.png`.
 ```text
 Fear & Greed has closed under 20 every day since November 14.
 
@@ -69,6 +70,7 @@ This is the only CA. The treasury wallet is posted on buythefear.fun.
 
 ## Efter launch
 ### 1 · Första timmarna – CA och kärnan (237 tecken)
+Bifoga: `grafik/efter-launch/post1-rule.png`
 ```text
 Here's the CA for everyone finding GREEDY now:
 
@@ -78,32 +80,39 @@ A public USDC treasury that buys SOL when Fear & Greed is under 20 and sells ove
 
 buythefear.fun
 ```
-### 2 · Dag 1–2 – backtesten på djupet (~580 tecken)
-Bifoga: skärmdump eller klipp av backtest-grafen.
+### 2 · Dag 1–2 – backtesten på djupet (~700 tecken)
+Bifoga: `grafik/efter-launch/post2-backtest.png`
+Siffrorna gäller 3 dec 2026. Kolla backtesten på sajten (since: 2022) precis innan du postar och uppdatera vid behov.
 ```text
-What would GREEDY have done since 2020?
+Since January 2022, holding SOL is down 63%.
 
-The backtest on the site runs the exact rule on every daily Fear & Greed reading and every SOL close since August 2020. Real data, simulated trades.
+The same $10,000 run through GREEDY's rule is up 6%, with $4,655 of profit sent to buyback along the way.
+
+That's the backtest on the site: the exact rule on every daily Fear & Greed reading and SOL close. Real data, simulated trades.
 
 → Pick a start: all, 2022, 2024 or the last year
 → Move the lines: buy under 10 to 25, sell over 70 to 90
 → Hover any day to see the reading, the price and what the rule did
-→ See it next to just holding SOL
 
-It doesn't win every stretch. What it does is never panic, which is the part most of us can't do.
+It doesn't win every stretch. Start in 2020 and holding SOL wins easily. What the rule does is never panic and never chase, which is the part most of us can't do.
 
 Run it from your own start date and post what you get.
 
 buythefear.fun
 ```
-### 3 · Dag 2–3 – milstolpe + narrativet (~435 tecken)
-Bifoga: ett "check your timing"-kort från sajten.
+### 3 · Dag 2–3 – milstolpe + narrativet (~540 tecken)
+Bifoga: `grafik/efter-launch/post3-timing.png`
+Uppdatera "SOL is $66 today" och "Today that number is 13" med dagens värden innan du postar.
 ```text
 [X] holders.
 
-The idea behind GREEDY is old: be greedy when others are fearful. Everyone quotes it. Almost nobody follows it, because the day it matters is the day your chart is red and your timeline is screaming.
+November 22, 2024. Fear & Greed hit 94. SOL was $256.90 and everyone was buying.
 
-So GREEDY doesn't ask how anyone feels. It reads one number at 00:00 UTC and the treasury does what the rule says. Under 20 it buys. Over 75 it sells.
+GREEDY's rule would have been selling. SOL is $66 today.
 
-The wallet is public. You get to watch it do the thing you couldn't.
+That's the whole idea: be greedy when others are fearful. Everyone quotes it. Almost nobody does it, because the day it matters your timeline is screaming the other way.
+
+So GREEDY doesn't ask how anyone feels. It reads one number at 00:00 UTC and the public treasury does what the rule says. Today that number is 13, and it's buying.
+
+Check the day you bought: buythefear.fun
 ```

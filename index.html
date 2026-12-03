@@ -839,7 +839,7 @@ $("#btCv").addEventListener("mouseleave", () => { $("#hov").innerHTML = "hover t
 addEventListener("resize", () => drawChart());
 
 // ---------- 03 timing + share card ----------
-const TRY = [["2021-11-06", "sol's 2021 top"], ["2022-11-09", "ftx week"], ["2023-10-23", "the 2023 turn"], ["2025-01-19", "jan 2025"]];
+const TRY = [["2021-11-09", "the 2021 top"], ["2022-06-18", "june 2022 panic"], ["2024-11-22", "the nov 2024 top"], ["2021-07-20", "july 2021 dip"]];
 $("#tTry").innerHTML = "<span>or try:</span>" + TRY.map(([d, l]) => `<button class="chip" data-d="${d}">${l}</button>`).join("");
 $("#tTry").onclick = e => { const b = e.target.closest("button"); if (!b) return; $("#tDate").value = b.dataset.d; timing(b.dataset.d); };
 $("#tGo").onclick = () => timing($("#tDate").value);
