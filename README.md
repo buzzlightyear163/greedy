@@ -2,7 +2,7 @@
 Kategori: Köpmotorer
 Tagline: Greedy when they're fearful.
 Plattform: pump.fun
-CA: (fylls i vid launch)   Domän: buythefear.fun   X: @GreedyTreasury
+CA: 3ueNGuLL5H94hgbnVC7FH4L8t7DmPV2xkZEyjChqpump   Domän: buythefear.fun   X: @GreedyTreasury
 ```
 
 # GREEDY ($GREEDY)
