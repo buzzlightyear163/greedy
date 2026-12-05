@@ -116,3 +116,32 @@ So GREEDY doesn't ask how anyone feels. It reads one number at 00:00 UTC and the
 
 Check the day you bought: buythefear.fun
 ```
+
+## Före launch – "varför nu" (~1 070 tecken · vecket efter "GREEDY is the one that doesn't wait.")
+Ingen länk, ingen domän och ingen CA. Byt [tid] mot launchtiden. Siffrorna gäller 5 dec 2026 (F&G 9, 6 dagen innan, 22 dagar i rad under 20, SOL −14 % på 24 h), så uppdatera dem innan du postar.
+Bifoga: `grafik/launch-video.mp4` eller `grafik/efter-launch/post2-backtest.png`.
+```text
+Fear & Greed hit 6 yesterday. Today it's 9.
+
+22 days in a row of extreme fear, and SOL dropped another 14% in a day.
+
+Every trader swears they'll buy this moment. Almost nobody does. The timeline screams and you wait for lower.
+
+GREEDY is the one that doesn't wait.
+
+A public treasury, funded by creator fees, sitting in USDC. One rule:
+
+→ Fear & Greed under 20: it buys SOL, 10% of the USDC per daily reading
+→ Over 75: it sells 25% of the SOL per reading
+→ Every profit buys back $GREEDY
+
+No leverage. No feelings. No "one more day". The index reads at 00:00 UTC and the treasury does what the rule says, from a wallet anyone can watch.
+
+Why now? Because the rule only matters in rooms like this one. The index hasn't touched 20 in three weeks, and five of SOL's last six Decembers closed red. Launched in a greedy market, GREEDY would just sit there. Today it would be buying.
+
+The site has the live meter, a backtest on every daily reading since 2020, and a tool that shows what the index said the day you bought.
+
+Live [tid].
+
+Greedy when they're fearful.
+```
