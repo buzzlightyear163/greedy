@@ -1,4 +1,4 @@
-# GREEDY – X-kit (uppdaterad 3 dec 2026)
+# GREEDY – X-kit (uppdaterad 5 dec 2026)
 
 ## Namn, ticker, handle, domän
 - **Nuvarande:** GREEDY ($GREEDY) – Greedy when they're fearful.
@@ -26,37 +26,44 @@ A treasury that buys SOL in extreme fear and sells in greed.
 - Webbplats: buythefear.fun (fylls i när launch-inlägget postas)
 - Plats: `the other side of the trade`
 
-## Launch-inlägget (~1 330 tecken · vecket efter länken)
-Bifoga: `grafik/launch-video.mp4` (21 s). Reserv: `grafik/launch.png`.
+## Launch-inlägget (5 dec 2026 · 1 836 tecken · vecket efter länken)
+Skrivet för dagen då CoinMarketCaps Fear & Greed slog rekord på 2. Bifoga: `grafik/launch-2.png` (mätaren på 2). Videon slutar på buythefear.fun, så använd den först när domänen är kopplad.
+Länken är greedy-alpha.vercel.app tills buythefear.fun är köpt och kopplad.
 ```text
-Fear & Greed has closed under 20 every day since November 14.
+Fear & Greed just printed 2. The lowest reading ever recorded.
 
-Everyone says they'd buy this. Almost nobody does.
+Everyone swore they'd buy a day like this. Nobody is.
 
-GREEDY is live: a public treasury that buys SOL in rounds only under 20, and sells over 75. Every profit buys back $GREEDY.
+GREEDY is live. A public treasury that buys SOL only under 20, sells over 75, and sends every profit to buy back $GREEDY.
 
-buythefear.fun
+greedy-alpha.vercel.app
 
-The rule is three lines:
+AI and quantum headlines. A record $5B in realized losses in one day. Bitcoin under its CVDD floor for the first time ever. SOL down 15% since yesterday.
+
+The 2 is CoinMarketCap's index. The one GREEDY reads, from alternative.me, hit 6 yesterday and has closed under 20 for 22 days straight.
+
+Be greedy when others are fearful. Everyone quotes it. Almost nobody does it, because on the day it matters every chart tells you to wait for lower.
+
+GREEDY doesn't wait. It reads one number at 00:00 UTC and does what the rule says:
 
 → Creator fees land in the treasury as USDC
-→ Every daily reading under 20, it buys SOL with 10% of the USDC that's left
-→ Every reading over 75, it sells 25% of its SOL. The profit buys back $GREEDY, the principal goes back to USDC
+→ Every reading under 20, it buys SOL with 10% of the USDC left
+→ Every reading over 75, it sells 25% of its SOL. Profit buys back $GREEDY, the principal goes back to USDC
 
-Between 20 and 75 it waits. No leverage, no other coins, no exceptions.
+Between 20 and 75 it waits. No leverage. No other coins. No "one more day".
 
-What's on the site:
+On the site:
 
-→ The meter: Fear & Greed live, the zone, and the countdown to the next 00:00 UTC reading
-→ Backtest: the same rule on every daily reading and SOL close since 2020, next to just holding SOL
-→ Check your timing: pick the day you bought, see what the index said, get a card to post
-→ Treasury log: one public wallet, every round linked to Solscan
+→ The meter: Fear & Greed live and the countdown to the next reading
+→ The backtest: the exact rule on every daily reading since 2020, next to just holding SOL
+→ Check your timing: pick the day you bought, see what the index said
+→ The treasury log: one public wallet, every round on Solscan
 
-Why now: SOL bled through November, five of its last six Decembers closed red, and the index hasn't left the buy zone in weeks. This is the exact moment the rule was written for.
+Since January 2022, holding SOL is down 69%. The same rule on the same days is down 3%, and sent $4,655 of profit to buyback along the way. Real data, simulated trades.
 
-Rounds are run by hand from the public wallet until execution is wired in. The rule doesn't change.
+Rounds go out by hand from the public wallet until execution is wired in. Same rule, same reading, all on Solscan.
 
-Try it: put in the day you bought your first SOL.
+Most coins launch into hype. GREEDY launches into the most fear ever recorded, in buy mode from the first fee.
 
 Greedy when they're fearful.
 ```
@@ -65,7 +72,7 @@ Greedy when they're fearful.
 ```text
 CA: CrCAn7j2qvAHVNnqre4tNQpZUk449t16BaRxYnRupump
 
-This is the only CA. The treasury wallet is posted on buythefear.fun.
+This is the only CA. The treasury wallet is posted on the site.
 ```
 
 ## Efter launch
@@ -82,11 +89,11 @@ buythefear.fun
 ```
 ### 2 · Dag 1–2 – backtesten på djupet (~700 tecken)
 Bifoga: `grafik/efter-launch/post2-backtest.png`
-Siffrorna gäller 3 dec 2026. Kolla backtesten på sajten (since: 2022) precis innan du postar och uppdatera vid behov.
+Siffrorna gäller 5 dec 2026. Kolla backtesten på sajten (since: 2022) precis innan du postar och uppdatera vid behov.
 ```text
-Since January 2022, holding SOL is down 63%.
+Since January 2022, holding SOL is down 69%.
 
-The same $10,000 run through GREEDY's rule is up 6%, with $4,655 of profit sent to buyback along the way.
+The same $10,000 run through GREEDY's rule is down 3%, with $4,655 of profit sent to buyback along the way.
 
 That's the backtest on the site: the exact rule on every daily Fear & Greed reading and SOL close. Real data, simulated trades.
 
