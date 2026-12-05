@@ -26,8 +26,8 @@ A treasury that buys SOL in extreme fear and sells in greed.
 - Webbplats: buythefear.fun (fylls i när launch-inlägget postas)
 - Plats: `the other side of the trade`
 
-## Launch-inlägget (5 dec 2026 · 1 836 tecken · vecket efter länken)
-Skrivet för dagen då CoinMarketCaps Fear & Greed slog rekord på 2. Bifoga: `grafik/launch-2.png` (mätaren på 2). Videon slutar på buythefear.fun, så använd den först när domänen är kopplad.
+## Launch-inlägget (5 dec 2026 · 1 809 tecken · vecket efter länken)
+Skrivet för dagen då CoinMarketCaps Fear & Greed slog rekord på 2. Regeln och mätaren läser CoinMarketCaps index (kräver CMC_API_KEY i Vercel), så posta när sajten visar "live · coinmarketcap". Bifoga: `grafik/launch-2.png` (mätaren på 2). Videon slutar på buythefear.fun, så använd den först när domänen är kopplad.
 Länken är greedy-alpha.vercel.app tills buythefear.fun är köpt och kopplad.
 ```text
 Fear & Greed just printed 2. The lowest reading ever recorded.
@@ -40,7 +40,7 @@ greedy-alpha.vercel.app
 
 AI and quantum headlines. A record $5B in realized losses in one day. Bitcoin under its CVDD floor for the first time ever. SOL down 15% since yesterday.
 
-The 2 is CoinMarketCap's index. The one GREEDY reads, from alternative.me, hit 6 yesterday and has closed under 20 for 22 days straight.
+That's CoinMarketCap's Fear & Greed, the index GREEDY's rule reads. 32 a month ago. 9 a week ago. 3 yesterday. 2 now.
 
 Be greedy when others are fearful. Everyone quotes it. Almost nobody does it, because on the day it matters every chart tells you to wait for lower.
 
