@@ -63,7 +63,7 @@ Greedy when they're fearful.
 
 ### Svar 1 – CA (direkt under)
 ```text
-CA: 3ueNGuLL5H94hgbnVC7FH4L8t7DmPV2xkZEyjChqpump
+CA: CrCAn7j2qvAHVNnqre4tNQpZUk449t16BaRxYnRupump
 
 This is the only CA. The treasury wallet is posted on buythefear.fun.
 ```
@@ -74,7 +74,7 @@ Bifoga: `grafik/efter-launch/post1-rule.png`
 ```text
 Here's the CA for everyone finding GREEDY now:
 
-3ueNGuLL5H94hgbnVC7FH4L8t7DmPV2xkZEyjChqpump
+CrCAn7j2qvAHVNnqre4tNQpZUk449t16BaRxYnRupump
 
 A public USDC treasury that buys SOL when Fear & Greed is under 20 and sells over 75. Every profit buys back the coin.
 
