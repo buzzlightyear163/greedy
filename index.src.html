@@ -112,7 +112,7 @@ footer .big b{font-weight:700}
     <div>
       <div class="prompt"><span>anon@greedy ~ %</span> <span class="cmd" id="typed"></span><span class="cur"></span></div>
       <h1>greedy when they're <b>fearful.</b></h1>
-      <p class="lede">Creator fees fill a USDC treasury. Under 20 on the Fear &amp; Greed Index it buys SOL in rounds. Over 75 it sells. Every profit buys back $GREEDY.</p>
+      <p class="lede">Creator fees fill a USDC treasury. Under 20 on CoinMarketCap's Fear &amp; Greed Index it buys SOL in rounds. Over 75 it sells. Every profit buys back $GREEDY.</p>
       <div class="reads">
         <div><div class="k">fear &amp; greed</div><div class="v" id="rV">—</div></div>
         <div><div class="k">zone</div><div class="v" id="rZ">—</div></div>
@@ -164,7 +164,7 @@ footer .big b{font-weight:700}
 <section class="s" id="backtest"><div class="wrap">
   <div class="eyebrow"><b>02</b> · backtest <i></i></div>
   <h2><span class="pr">%</span>greedy backtest</h2>
-  <p class="lede">The same rule, run on every daily Fear &amp; Greed reading and SOL close since SOL started trading. Real data, simulated trades. <span class="lamp" id="btLamp">loading</span></p>
+  <p class="lede">The same rule, run on every daily Fear &amp; Greed reading and SOL close since SOL started trading. The history comes from alternative.me's index, the longest public record, back to 2018. Real data, simulated trades. <span class="lamp" id="btLamp">loading</span></p>
   <div class="ctl">
     <div class="grp"><span>since</span><span id="cSince"></span></div>
     <div class="grp"><span>buy under</span><span id="cB"></span></div>
@@ -265,7 +265,7 @@ footer .big b{font-weight:700}
     <details><summary>what's live and what's preview?</summary><p>Live: the Fear &amp; Greed reading, the 30-day history, the SOL price, the backtest and the timing check, all from free public data. Preview: the automatic rounds. Until execution is wired in, rounds show as queued and are run by hand from the public treasury wallet, posted on X.</p></details>
     <details><summary>why rounds and not all at once?</summary><p>Fear can last for weeks. Each reading under 20 spends 10% of the USDC that's left, so the treasury keeps buying lower for as long as the panic lasts and never goes all-in on one day.</p></details>
     <details><summary>what can't it do?</summary><p>It can't call bottoms. Under 20 can go lower, and over 75 can run higher. The rule trades discipline for perfect timing, on purpose.</p></details>
-    <details><summary>where does the index come from?</summary><p>The Crypto Fear &amp; Greed Index by alternative.me, updated once a day at 00:00 UTC. It mixes volatility, momentum, social media, dominance and trends into one number from 0 to 100.</p></details>
+    <details><summary>where does the index come from?</summary><p>The rule reads CoinMarketCap's Crypto Fear &amp; Greed Index: one number from 0 to 100 built from five market and sentiment signals. The meter shows the latest value, and rounds go by the daily reading at 00:00 UTC. The backtest and older dates in the timing check use alternative.me's index, because it has the longest public history, back to 2018. If CoinMarketCap can't be reached, the meter falls back to alternative.me and says so.</p></details>
     <details><summary>will greedy DM me?</summary><p>Never. Anyone who does is not us. No one from GREEDY will ever ask for a seed phrase or a private key.</p></details>
   </div>
 </div></section>
@@ -273,7 +273,7 @@ footer .big b{font-weight:700}
 <footer><div class="wrap">
   <div class="big">greedy when they're <b>fearful.</b><span class="cur"></span></div>
   <div class="ctas"><a class="btn pri" href="#timing">check your timing</a></div>
-  <div class="fine"><span>$GREEDY · solana</span><span>data: alternative.me · jupiter · binance</span><span>not financial advice</span><span id="cafoot"></span></div>
+  <div class="fine"><span>$GREEDY · solana</span><span>data: coinmarketcap · alternative.me · jupiter · binance</span><span>not financial advice</span><span id="cafoot"></span></div>
 </div></footer>
 
 <script src="termkit.js"></script>
@@ -352,11 +352,13 @@ drawBg(); addEventListener("resize", drawBg);
 async function getJSON(url, ms = 8000) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
   try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); } }
 async function loadNow() {
+  try { const j = await getJSON("/api/cmc");   // CoinMarketCap: the index the rule reads
+    if (j.now && j.days && j.days.length) return { rows: j.days.map(([ts, v]) => ({ v, ts })), cur: j.now.v, upd: j.now.ts, next: 0, live: true, src: "coinmarketcap" }; } catch (e) {}
   for (const u of ["https://api.alternative.me/fng/?limit=60", "/api/fng?limit=60"]) {
-    try { const j = await getJSON(u); if (j.data && j.data.length) return { rows: j.data.map(d => ({ v: +d.value, ts: +d.timestamp * 1000 })), next: +j.data[0].time_until_update || 0, live: true }; } catch (e) {}
+    try { const j = await getJSON(u); if (j.data && j.data.length) return { rows: j.data.map(d => ({ v: +d.value, ts: +d.timestamp * 1000 })), next: +j.data[0].time_until_update || 0, live: true, src: "alternative.me" }; } catch (e) {}
   }
   const day = Date.parse(SNAPSHOT.asOf + "T00:00:00Z");
-  return { rows: SNAPSHOT.fng.map((v, i) => ({ v, ts: day - i * DAY })), next: 0, live: false };
+  return { rows: SNAPSHOT.fng.map((v, i) => ({ v, ts: day - i * DAY })), next: 0, live: false, src: "alternative.me" };
 }
 async function loadSol() {
   try { const j = await getJSON("https://lite-api.jup.ag/price/v3?ids=So11111111111111111111111111111111111111112");
@@ -385,7 +387,7 @@ function clock() { if (!nextAt) return; const s = Math.max(0, Math.round((nextAt
 
 async function boot() {
   const [f, s] = await Promise.all([loadNow(), loadSol()]); NOW = f; SOLNOW = s;
-  const v = f.rows[0].v, z = zoneOf(v);
+  const v = f.cur ?? f.rows[0].v, z = zoneOf(v);
   let streak = 0; for (const r of f.rows) { if (r.v < R.buyBelow) streak++; else break; }
   $("#rV").textContent = v; $("#rV").className = "v " + zcls(z);
   $("#rZ").textContent = z; $("#rZ").className = "v " + zcls(z);
@@ -397,7 +399,7 @@ async function boot() {
   $("#mR").innerHTML = z === "buy" ? `<span class="acc">buy round</span> queued` : z === "sell" ? `<span class="red">sell round</span> queued` : "none · waiting";
   nextAt = f.next ? Date.now() + f.next * 1000 : (() => { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1); })();
   clock(); setInterval(clock, 15000);
-  const lamp = $("#lamp"); lamp.className = "lamp" + (f.live ? " live" : ""); lamp.textContent = f.live ? "live · alternative.me" : "snapshot · " + SNAPSHOT.asOf;
+  const lamp = $("#lamp"); lamp.className = "lamp" + (f.live ? " live" : ""); lamp.textContent = f.live ? "live · " + f.src : "snapshot · " + SNAPSHOT.asOf;
   const items = f.rows.slice(0, 30).map(r => { const zz = zoneOf(r.v);
     return `<span><span class="mut">${fmtDay(r.ts)}</span> <span class="${zz === "sell" ? "red" : ""}">${r.v}</span> <span class="mut">${classOf(r.v)}</span>${zz !== "wait" ? ` <span class="${zz === "sell" ? "red" : ""}">· ${zz}</span>` : ""}</span>`; }).join("");
   $("#strip").innerHTML = items + items;
@@ -507,20 +509,21 @@ function timingDefault(force) { if (!NOW) return; if (!force && $("#tDate").valu
   $("#tDate").value = iso(NOW.rows[0].ts); timing($("#tDate").value); }
 function lookup(dateStr) {
   const k = dayKey(Date.parse(dateStr + "T00:00:00Z"));
-  let v = null, p = HIST ? HIST.solMap.get(k) : null;
-  if (NOW) { const r = NOW.rows.find(r => dayKey(r.ts) === k); if (r) v = r.v; }   // recent days: the live feed wins
-  if (v == null && HIST) v = HIST.fngMap.get(k) ?? null;
+  let v = null, src = null, p = HIST ? HIST.solMap.get(k) : null;
+  if (NOW) { const r = NOW.rows.find(r => dayKey(r.ts) === k); if (r) { v = r.v; src = NOW.src; } }   // recent days: the live feed wins
+  if (NOW && NOW.cur != null && k === dayKey(Date.now())) { v = NOW.cur; src = NOW.src; }            // today: the latest value
+  if (v == null && HIST) { v = HIST.fngMap.get(k) ?? null; src = "alternative.me"; }
   if (k === dayKey(Date.now()) && SOLNOW) p = SOLNOW.px;
-  return { v, p, k };
+  return { v, p, k, src };
 }
 let CARD = null;
 function timing(dateStr) {
-  if (!dateStr) return; const { v, p, k } = lookup(dateStr), today = k === dayKey(Date.now()) || (NOW && k === dayKey(NOW.rows[0].ts));
+  if (!dateStr) return; const { v, p, k, src } = lookup(dateStr), today = k === dayKey(Date.now()) || (NOW && k === dayKey(NOW.rows[0].ts));
   if (v == null) { $("#tK").textContent = fmtLong(Date.parse(dateStr)); $("#tBig").textContent = HIST ? "no reading that day." : "loading history…"; $("#tSub").textContent = "The index starts on feb 1, 2018."; $("#tRows").innerHTML = ""; return; }
   const z = zoneOf(v), now = SOLNOW ? SOLNOW.px : null, ch = p && now ? (now / p - 1) * 100 : null;
   const did = z === "buy" ? (today ? "greedy is buying." : "greedy bought with you.") : z === "sell" ? (today ? "greedy is selling." : "greedy was selling.") : (today ? "greedy is waiting." : "greedy was waiting.");
   const big = today ? `today it's ${v}.` : `you bought at ${v}.`;
-  $("#tK").textContent = (today ? "today · " : "") + fmtLong(Date.parse(dateStr)) + " · fear & greed";
+  $("#tK").textContent = (today ? "today · " : "") + fmtLong(Date.parse(dateStr)) + " · fear & greed · " + (src === "coinmarketcap" ? "cmc" : src);
   $("#tBig").innerHTML = big;
   $("#tSub").innerHTML = `<span class="${zcls(z)}">${classOf(v)}</span> · ${did}`;
   $("#tRows").innerHTML = (p ? `<div><span class="mut">sol that day</span>$${p.toFixed(2)}</div>` : "") + (ch != null && !today ? `<div><span class="mut">sol now</span>$${now.toFixed(2)} <span class="${ch < 0 ? "red" : ""}">&nbsp;${pct(ch)}</span></div>` : "") +
