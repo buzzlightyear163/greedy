@@ -147,6 +147,21 @@ const TK = (() => {
       g.outline();
       return g;
     },
+    // GREEDY logo: pixel G with the mouth top-right and a crossbar that ends in a hub (the meter's pivot).
+    glogo() {
+      const N = 42, g = Grid(N, N), c = 20.5, R1 = 17.6, R0 = 11.0;
+      const solid = (x, y) => {
+        const dx = x + .5 - c, dy = c - (y + .5), d = Math.hypot(dx, dy), a = Math.atan2(dy, dx) * 180 / Math.PI;
+        return (d <= R1 && d >= R0 && !(a > -1 && a < 46)) || (Math.abs(dy) <= 3.1 && dx >= 0 && d <= R1) || d <= 5.9;
+      };
+      for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) if (solid(x, y)) g.set(x, y, "body");
+      const S = [...g.c];
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { if (!S[y * N + x]) continue;
+        const up = !S[(y - 1) * N + x], lf = !S[y * N + x - 1], dn = !S[(y + 1) * N + x], rt = !S[y * N + x + 1];
+        if (dn || rt) g.set(x, y, "shade"); if (up || lf) g.set(x, y, "hi"); }
+      g.outline();
+      return g;
+    },
   };
 
   // ---------- Rendering ----------

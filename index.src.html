@@ -320,9 +320,9 @@ else { $("#buy").removeAttribute("href"); $("#buy").textContent = "live at launc
 $("#xlink").href = CONFIG.x;
 
 // logo: the same pixel object, no shadow
-function drawLogo(v) { const g = dialFor(v), c = $("#logo"), k = 2;
+function drawLogo() { const g = TK.OBJECTS.glogo(), c = $("#logo"), k = 2;
   c.width = g.w * k; c.height = g.h * k; TK.draw(c.getContext("2d"), g, { theme: T, cell: k, x: 0, y: 0, shadow: false });
-  c.style.width = Math.round(26 * g.w / g.h) + "px"; }
+  c.style.width = "28px"; c.style.height = "28px"; c.style.imageRendering = "auto"; }
 
 // hero: the meter, needle at the live reading, long shadow
 let shown = 0;
